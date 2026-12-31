@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AS STORE - للهواتف المحمولة</title>
+<meta name="description" content="AS STORE محل موبايلات في العاشر من رمضان، الشرقية. أسعار واضحة وطلب سريع على واتساب.">
 <style>
 :root{--primary:#1a1a2e;--secondary:#16213e;--accent:#0f3460;--highlight:#e94560;--light:#f0f0f0;--gray:#666}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,13 +40,16 @@ button:disabled{opacity:.5}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:8px;z-index:10}
 nav button{background:none;color:var(--primary)}
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:9px 18px;border-radius:20px;z-index:30;width:max-content;max-width:90%}
+.pages{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd}
+.pages a{white-space:nowrap;border:1px solid var(--primary);border-radius:20px;padding:6px 14px;color:var(--primary);text-decoration:none;font-size:14px}
 </style>
 </head>
 <body>
 
-<header><h1>AS STORE</h1><button id="openAdmin">لوحة التحكم</button></header>
+<header><h1>AS STORE</h1><button id="openAdmin" class="hidden">لوحة التحكم</button></header>
 <div class="demo hidden" id="demo">وضع تجريبي: المنتجات محفوظة على جهازك فقط. اربط قاعدة البيانات قبل نشر الموقع.</div>
 
+<div class="pages"><a href="about.html">من نحن</a><a href="articles.html">مقالات</a><a href="news.html">أخبار وعروض</a></div>
 <main id="shop">
 <div class="hero"><h2>أحدث الهواتف المحمولة</h2><p>اشترِ هاتفك الجديد بأفضل الأسعار</p></div>
 <div class="pad"><input id="search" placeholder="ابحث عن هاتف..." aria-label="بحث"></div>
@@ -274,6 +278,13 @@ document.addEventListener('click', async e => {
 $('search').oninput = render;
 $('cancel').onclick = resetForm;
 $('openAdmin').onclick = () => showAdmin($('admin').classList.contains('hidden'));
+function checkHash() {
+  const on = location.hash === '#admin';
+  $('openAdmin').classList.toggle('hidden', !on);
+  showAdmin(on);
+}
+addEventListener('hashchange', checkHash);
+checkHash();
 $('home').onclick = () => { showAdmin(false); };
 $('goContact').onclick = () => { showAdmin(false); $('contact').scrollIntoView(); };
 $('openCart').onclick = () => $('drawer').classList.remove('hidden');
