@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<title>AS STORE - للهواتف المحمولة</title>
+<meta name="description" content="AS STORE محل موبايلات في العاشر من رمضان، الشرقية. أسعار واضحة وطلب سريع على واتساب.">
+<style>
+:root{--primary:#0b1220;--secondary:#1b2740;--accent:#1b2740;--highlight:#9a7414;--light:#faf8f3;--gray:#6b6f7b;--line:#e8e2d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--light);color:var(--primary);max-width:760px;margin:auto;padding-bottom:70px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--primary);color:#fff;font-weight:bold}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #ccc;border-radius:10px;background:#fff;color:var(--primary)}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:10;background:var(--primary);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:18px}
+header button{background:var(--accent)}
+.demo{background:#fff3cd;color:#664d03;padding:8px 16px;font-size:13px;text-align:center}
+.hero{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;text-align:center;padding:32px 16px}
+.pad{padding:14px 16px;background:#fff}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;background:#fff}
+.cats button{background:#fafafa;color:var(--primary);border:1px solid #ddd;border-radius:20px;white-space:nowrap}
+.cats button.active{background:var(--primary);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;padding:16px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #0002;display:flex;flex-direction:column}
+.pic{aspect-ratio:1;background:#eee;display:flex;align-items:center;justify-content:center;font-size:48px}
+.pic img{width:100%;height:100%;object-fit:contain}
+.info{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.details{font-size:12px;color:var(--gray);white-space:pre-line}
+.price{color:var(--highlight);font-weight:bold}
+.info button{margin-top:auto}
+button:disabled{opacity:.5}
+.panel{background:#fff;margin:12px 16px;padding:14px;border-radius:12px;display:grid;gap:10px}
+.row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:8px 0}
+.row span{flex:1}
+.red{background:var(--highlight)}
+.drawer{position:fixed;inset:0;z-index:20;background:#0008;display:flex}
+.drawer>div{background:#fff;width:min(100%,400px);height:100%;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:8px;z-index:10}
+nav button{background:none;color:var(--primary)}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:9px 18px;border-radius:20px;z-index:30;width:max-content;max-width:90%}
+.pages{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd}
+.pages a{white-space:nowrap;border:1px solid var(--primary);border-radius:20px;padding:6px 14px;color:var(--primary);text-decoration:none;font-size:14px}
+.pages{background:var(--primary);border-bottom:2px solid #c9a24a}
+.pages a{border-color:#c9a24a;color:#fff}
+body{font-family:Cairo,Tahoma,sans-serif}
+.card,.product-card{border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header><h1>AS STORE</h1><button id="openAdmin" class="hidden">لوحة التحكم</button></header>
+<div class="demo hidden" id="demo">وضع تجريبي: المنتجات محفوظة على جهازك فقط. اربط قاعدة البيانات قبل نشر الموقع.</div>
+
+<div class="pages"><a href="about.html">من نحن</a><a href="articles.html">مقالات</a><a href="news.html">أخبار وعروض</a></div>
+<main id="shop">
+<div class="hero"><h2>أحدث الهواتف المحمولة</h2><p>اشترِ هاتفك الجديد بأفضل الأسعار</p></div>
+<div class="pad"><input id="search" placeholder="ابحث عن هاتف..." aria-label="بحث"></div>
+<div class="cats" id="cats"></div>
+<div class="hero" style="padding:18px 16px">ثقتكم فينا هي أكبر نجاح لينا، ودايمًا هدفنا إنك تشتري وإنت مطمّن وتكون راضي عن اختيارك. ✨</div>
+<div class="grid" id="grid"></div>
+<div class="panel" id="contact">
+<h3>اتصل بنا</h3>
+<p>📞 الهاتف: 01069582795</p>
+<p>📍 العنوان: مصر - الشرقية - العاشر من رمضان - شارع صيدناوي</p>
+<p>⏰ مواعيد العمل: 9 صباحاً - 9 مساءً</p>
+</div>
+</main>
+
+<main id="admin" class="hidden">
+<form class="panel" id="login">
+<h3>دخول المدير</h3>
+<input id="email" type="email" placeholder="البريد الإلكتروني" required>
+<input id="pass" type="password" placeholder="كلمة السر" required>
+<button>دخول</button>
+</form>
+<div id="manage" class="hidden">
+<form class="panel" id="form">
+<h3 id="formTitle">إضافة منتج</h3>
+<input id="name" placeholder="اسم المنتج" required>
+<input id="price" type="number" min="0" placeholder="السعر بالجنيه" required>
+<input id="category" list="catList" placeholder="الصنف (مثال: Pro Max، سماعات)" required>
+<datalist id="catList"></datalist>
+<textarea id="details" rows="4" placeholder="التفاصيل: المساحة، الرام، اللون، الحالة، الضمان..."></textarea>
+<label>صورة المنتج<input id="image" type="file" accept="image/*"></label>
+<label><input id="available" type="checkbox" checked style="width:auto"> متوفر</label>
+<button id="saveBtn">حفظ المنتج</button>
+<button type="button" id="cancel" class="red">مسح النموذج</button>
+</form>
+<div class="panel">
+<h3>المنتجات</h3>
+<button id="seed" class="hidden">إضافة المنتجات القديمة (8)</button>
+<div id="list"></div>
+<button id="logout" class="red">خروج</button>
+</div>
+</div>
+</main>
+
+<nav>
+<button id="home">🏠 الرئيسية</button>
+<button id="openCart">🛒 السلة (<span id="count">0</span>)</button>
+<button id="goContact">📞 اتصل بنا</button>
+</nav>
+
+<div class="drawer hidden" id="drawer"><div>
+<button id="closeCart">إغلاق</button>
+<h3>سلة المشتريات</h3>
+<div id="items"></div>
+<b>الإجمالي: <span id="total">0</span> جنيه</b>
+<button id="checkout" class="red">إرسال الطلب على واتساب</button>
+</div></div>
+<div id="toast" class="hidden"></div>
+
+<script type="module">
+// ===== الصق بيانات Firebase هنا =====
+const firebaseConfig = {
+  apiKey: "AIzaSyDWa2aVYOW9ReN6O-bteFmu2nal2olvdwY",
+  authDomain: "as-store-910e4.firebaseapp.com",
+  projectId: "as-store-910e4",
+  appId: "1:888658086789:web:afe883c1b8a599f7bd12ec"
+};
+const WHATSAPP = "201069582795";
+// ====================================
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n).toLocaleString('ar-EG');
+let products = [], cart = [], filter = '', editId = null, timer;
+
+function toast(msg) {
+  $('toast').textContent = msg;
+  $('toast').classList.remove('hidden');
+  clearTimeout(timer);
+  timer = setTimeout(() => $('toast').classList.add('hidden'), 3500);
+}
+
+// ===== طبقة البيانات =====
+let store;
+async function firebaseStore() {
+  const base = 'https://www.gstatic.com/firebasejs/13.5.1/';
+  const [app, au, fs] = await Promise.all(['app','auth','firestore'].map(m => import(`${base}firebase-${m}.js`)));
+  const a = app.initializeApp(firebaseConfig);
+  const auth = au.getAuth(a), db = fs.getFirestore(a);
+  return {
+    watch: cb => fs.onSnapshot(fs.collection(db, 'products'), s => cb(s.docs.map(d => ({...d.data(), id: d.id}))), () => toast('تعذر تحميل المنتجات، راجع قواعد قاعدة البيانات')),
+    save: (id, data) => fs.setDoc(id ? fs.doc(db, 'products', id) : fs.doc(fs.collection(db, 'products')), data),
+    remove: id => fs.deleteDoc(fs.doc(db, 'products', id)),
+    onUser: cb => au.onAuthStateChanged(auth, u => cb(!!u)),
+    login: (e, p) => au.signInWithEmailAndPassword(auth, e, p),
+    logout: () => au.signOut(auth)
+  };
+}
+
+function demoStore() {
+  const KEY = 'asstore_products';
+  let list = [], notify = () => {};
+  const load = () => { try { list = JSON.parse(localStorage.getItem(KEY)) || []; } catch { list = []; } };
+  const write = next => { localStorage.setItem(KEY, JSON.stringify(next)); list = next; notify(list); };
+  load();
+  addEventListener('storage', () => { load(); notify(list); });
+  return {
+    watch: cb => { notify = cb; cb(list); },
+    save: async (id, data) => write(id ? list.map(p => p.id === id ? {...data, id} : p) : [...list, {...data, id: Date.now() + '' + Math.random()}]),
+    remove: async id => write(list.filter(p => p.id !== id)),
+    onUser: cb => cb(true),
+    logout: async () => showAdmin(false)
+  };
+}
+
+// ===== العرض =====
+const picture = p => p.image?.startsWith('data:image/') ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">` : '📱';
+
+function render() {
+  const cats = [...new Set(products.map(p => p.category))];
+  if (!cats.includes(filter)) filter = '';
+  $('cats').innerHTML = ['', ...cats].map(c => `<button data-cat="${esc(c)}" class="${c === filter ? 'active' : ''}">${esc(c || 'الكل')}</button>`).join('');
+  $('catList').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
+
+  const q = $('search').value.trim().toLowerCase();
+  const list = products.filter(p => (!filter || p.category === filter) && `${p.name} ${p.details}`.toLowerCase().includes(q));
+  $('grid').innerHTML = list.map(p => `<div class="card"><div class="pic">${picture(p)}</div><div class="info">
+    <b>${esc(p.name)}</b><div class="details">${esc(p.details)}</div><span class="price">${money(p.price)} جنيه</span>
+    <button data-add="${esc(p.id)}" ${p.available ? '' : 'disabled'}>${p.available ? 'إضافة للسلة' : 'غير متوفر'}</button></div></div>`).join('') || '<p>لا توجد منتجات</p>';
+
+  $('list').innerHTML = products.map(p => `<div class="row"><span>${esc(p.name)}<br><small>${money(p.price)} جنيه</small></span>
+    <button data-edit="${esc(p.id)}">تعديل</button><button class="red" data-del="${esc(p.id)}">حذف</button></div>`).join('');
+  $('seed').classList.toggle('hidden', products.length > 0);
+  renderCart();
+}
+
+function renderCart() {
+  cart = cart.filter(c => products.some(p => p.id === c.id && p.available));
+  const lines = cart.map(c => ({...products.find(p => p.id === c.id), qty: c.qty}));
+  $('items').innerHTML = lines.map(l => `<div class="row"><span>${esc(l.name)}<br><small>${l.qty} × ${money(l.price)}</small></span><button class="red" data-drop="${esc(l.id)}">حذف</button></div>`).join('') || '<p>السلة فارغة</p>';
+  $('count').textContent = cart.reduce((s, c) => s + c.qty, 0);
+  $('total').textContent = money(lines.reduce((s, l) => s + l.price * l.qty, 0));
+  return lines;
+}
+
+// ===== لوحة التحكم =====
+function showAdmin(on) {
+  $('admin').classList.toggle('hidden', !on);
+  $('shop').classList.toggle('hidden', on);
+  scrollTo(0, 0);
+}
+
+function resetForm() {
+  editId = null;
+  $('form').reset();
+  $('formTitle').textContent = 'إضافة منتج';
+}
+
+function shrink(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, 600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = img.width * r; c.height = img.height * r;
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', .7));
+    };
+    img.onerror = fail;
+    img.src = url;
+  });
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  $('saveBtn').disabled = true;
+  try {
+    const id = editId;
+    let image = products.find(p => p.id === id)?.image || '';
+    if ($('image').files[0]) image = await shrink($('image').files[0]);
+    await store.save(id, {name: $('name').value.trim(), price: +$('price').value, category: $('category').value.trim(),
+      details: $('details').value.trim(), available: $('available').checked, image});
+    resetForm();
+    toast('تم الحفظ');
+  } catch { toast('تعذر الحفظ. راجع صلاحيات المدير أو الصورة'); }
+  $('saveBtn').disabled = false;
+};
+
+$('seed').onclick = async () => {
+  $('seed').disabled = true;
+  const old = [['iPhone 15 Pro Max',52000,'Pro Max'],['iPhone 15 Pro',48000,'Pro'],['iPhone 15',42000,'عادي'],['iPhone 14 Pro Max',45000,'Pro Max'],
+    ['iPhone 14 Pro',40000,'Pro'],['iPhone 14',35000,'عادي'],['iPhone 13 Pro Max',38000,'Pro Max'],['iPhone 13',30000,'عادي']];
+  try { for (const [name, price, category] of old) await store.save(null, {name, price, category, details: '', available: true, image: ''}); }
+  catch { toast('تعذر الحفظ'); }
+  $('seed').disabled = false;
+};
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const {cat, add, edit, del, drop} = b.dataset;
+  if (cat !== undefined) { filter = cat; render(); }
+  if (add) {
+    const line = cart.find(c => c.id === add);
+    line ? line.qty++ : cart.push({id: add, qty: 1});
+    renderCart();
+    toast('تمت إضافة المنتج للسلة');
+  }
+  if (drop) { cart = cart.filter(c => c.id !== drop); renderCart(); }
+  if (edit) {
+    const p = products.find(x => x.id === edit);
+    resetForm();
+    editId = edit;
+    for (const k of ['name','price','category','details']) $(k).value = p[k];
+    $('available').checked = p.available;
+    $('formTitle').textContent = 'تعديل: ' + p.name;
+    $('form').scrollIntoView();
+  }
+  if (del && confirm('حذف المنتج؟')) {
+    try { await store.remove(del); if (editId === del) resetForm(); }
+    catch { toast('تعذر الحذف'); }
+  }
+});
+
+$('search').oninput = render;
+$('cancel').onclick = resetForm;
+$('openAdmin').onclick = () => showAdmin($('admin').classList.contains('hidden'));
+function checkHash() {
+  const on = location.hash === '#admin';
+  $('openAdmin').classList.toggle('hidden', !on);
+  showAdmin(on);
+}
+addEventListener('hashchange', checkHash);
+checkHash();
+$('home').onclick = () => { showAdmin(false); };
+$('goContact').onclick = () => { showAdmin(false); $('contact').scrollIntoView(); };
+$('openCart').onclick = () => $('drawer').classList.remove('hidden');
+$('closeCart').onclick = () => $('drawer').classList.add('hidden');
+$('checkout').onclick = () => {
+  const lines = renderCart();
+  if (!lines.length) return toast('السلة فارغة');
+  const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
+  const text = 'طلب جديد من AS STORE\n' + lines.map(l => `- ${l.name} × ${l.qty} (${money(l.price)} جنيه)`).join('\n') + `\nالإجمالي: ${money(total)} جنيه`;
+  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+};
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  try { await store.login($('email').value, $('pass').value); $('pass').value = ''; }
+  catch { toast('البريد أو كلمة السر غير صحيحة'); }
+};
+$('logout').onclick = () => store.logout();
+
+try {
+  const demo = !firebaseConfig.apiKey;
+  store = demo ? demoStore() : await firebaseStore();
+  $('demo').classList.toggle('hidden', !demo);
+  store.onUser(inside => {
+    $('login').classList.toggle('hidden', inside);
+    $('manage').classList.toggle('hidden', !inside);
+  });
+  store.watch(list => { products = list; render(); });
+} catch { toast('تعذر الاتصال بقاعدة البيانات، تأكد من الإنترنت والإعدادات'); }
+</script>
+</body>
+</html>
